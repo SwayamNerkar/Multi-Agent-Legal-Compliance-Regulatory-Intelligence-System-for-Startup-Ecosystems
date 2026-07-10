@@ -1,0 +1,6 @@
+{
+  "python.envFile": "${workspaceFolder}/backend/.env",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/backend"
+  ]
+}
