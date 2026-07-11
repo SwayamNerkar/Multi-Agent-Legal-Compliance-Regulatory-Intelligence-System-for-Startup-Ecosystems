@@ -22,24 +22,27 @@ class MultiAgentOrchestrator:
             raise ValueError("Document text cannot be empty")
 
         logger.info("Starting multi-agent analysis")
+
         summary_payload = analyze_document(text)
         legal_payload = self.legal_agent.analyze(text)
         risk_payload = self.risk_agent.analyze(text)
         regulatory_payload = self.regulatory_agent.analyze(text)
         recommendation_payload = self.recommendation_agent.analyze(text)
 
-        overall_score = 92
-        if risk_payload.get("severity") == "High":
-            overall_score -= 10
-        elif risk_payload.get("severity") == "Medium":
-            overall_score -= 5
+        severity = risk_payload.get("severity", "Low")
+        if severity == "High":
+            overall_score = 65
+        elif severity == "Medium":
+            overall_score = 80
+        else:
+            overall_score = 95
 
         return {
-            "summary": summary_payload.get("summary", "No summary available"),
-            "document_type": summary_payload.get("document_type", "Unknown"),
+            "summary": summary_payload.get("summary", ""),
+            "document_type": summary_payload.get("document_type", ""),
             "legal_analysis": legal_payload,
             "risk_analysis": risk_payload,
             "regulatory_analysis": regulatory_payload,
             "recommendations": recommendation_payload,
-            "overall_score": max(0, min(100, overall_score)),
+            "overall_score": overall_score,
         }

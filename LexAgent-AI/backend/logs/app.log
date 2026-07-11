@@ -2323,3 +2323,816 @@ Traceback (most recent call last):
   File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 111, in analyze_document
     raise RuntimeError(f"Gemma analysis failed: {exc}") from exc
 RuntimeError: Gemma analysis failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+2026-07-11 08:06:09,472 | INFO | app.routes.uploads | Uploaded document Employment_Agreement_Sample.pdf
+2026-07-11 08:06:09,560 | INFO | app.agents.orchestrator | Starting multi-agent analysis
+2026-07-11 08:06:10,705 | ERROR | app.services.gemma_service | Gemma analysis failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 55, in error_remapped_callable
+    return callable_(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 276, in __call__
+    response, ignored_call = self._with_call(
+                             ~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 331, in _with_call
+    return call.result(), call
+           ~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 438, in result
+    raise self
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 314, in continuation
+    response, call = self._thunk(new_method).with_call(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=new_compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 1173, in with_call
+    return _end_unary_response_blocking(state, call, True, None)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.NOT_FOUND
+	details = "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+	debug_error_string = "NOT_FOUND:This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 102, in analyze_document
+    response = model.generate_content(prompt)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+        request,
+        **request_options,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+    response = rpc(
+        request,
+    ...<2 lines>...
+        metadata=metadata,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\gapic_v1\method.py", line 128, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_base.py", line 216, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+2026-07-11 08:06:10,727 | ERROR | app.routes.multi_agent | Multi-agent analysis failed: Gemma analysis failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 55, in error_remapped_callable
+    return callable_(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 276, in __call__
+    response, ignored_call = self._with_call(
+                             ~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 331, in _with_call
+    return call.result(), call
+           ~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 438, in result
+    raise self
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 314, in continuation
+    response, call = self._thunk(new_method).with_call(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=new_compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 1173, in with_call
+    return _end_unary_response_blocking(state, call, True, None)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.NOT_FOUND
+	details = "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+	debug_error_string = "NOT_FOUND:This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 102, in analyze_document
+    response = model.generate_content(prompt)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+        request,
+        **request_options,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+    response = rpc(
+        request,
+    ...<2 lines>...
+        metadata=metadata,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\gapic_v1\method.py", line 128, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_base.py", line 216, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\routes\multi_agent.py", line 21, in analyze_with_multi_agents
+    result = orchestrator.run(payload.text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\agents\orchestrator.py", line 25, in run
+    summary_payload = analyze_document(text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 108, in analyze_document
+    raise RuntimeError(f"Gemma analysis failed: {exc}") from exc
+RuntimeError: Gemma analysis failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+2026-07-11 08:47:43,245 | INFO | app.routes.uploads | Uploaded document Terms_and_Conditions_Sample.pdf
+2026-07-11 08:47:43,571 | INFO | app.agents.orchestrator | Starting multi-agent analysis
+2026-07-11 08:47:44,797 | ERROR | app.services.gemma_service | Gemma analysis failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 55, in error_remapped_callable
+    return callable_(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 276, in __call__
+    response, ignored_call = self._with_call(
+                             ~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 331, in _with_call
+    return call.result(), call
+           ~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 438, in result
+    raise self
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 314, in continuation
+    response, call = self._thunk(new_method).with_call(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=new_compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 1173, in with_call
+    return _end_unary_response_blocking(state, call, True, None)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.NOT_FOUND
+	details = "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+	debug_error_string = "NOT_FOUND:This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 102, in analyze_document
+    response = model.generate_content(prompt)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+        request,
+        **request_options,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+    response = rpc(
+        request,
+    ...<2 lines>...
+        metadata=metadata,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\gapic_v1\method.py", line 128, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_base.py", line 216, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+2026-07-11 08:47:44,831 | ERROR | app.routes.multi_agent | Multi-agent analysis failed: Gemma analysis failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 55, in error_remapped_callable
+    return callable_(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 276, in __call__
+    response, ignored_call = self._with_call(
+                             ~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 331, in _with_call
+    return call.result(), call
+           ~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 438, in result
+    raise self
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_interceptor.py", line 314, in continuation
+    response, call = self._thunk(new_method).with_call(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        request,
+        ^^^^^^^^
+    ...<4 lines>...
+        compression=new_compression,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 1173, in with_call
+    return _end_unary_response_blocking(state, call, True, None)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\grpc\_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.NOT_FOUND
+	details = "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+	debug_error_string = "NOT_FOUND:This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements."
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 102, in analyze_document
+    response = model.generate_content(prompt)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+    response = self._client.generate_content(
+        request,
+        **request_options,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+    response = rpc(
+        request,
+    ...<2 lines>...
+        metadata=metadata,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\gapic_v1\method.py", line 128, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+        target,
+    ...<3 lines>...
+        on_error=on_error,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+        exc,
+    ...<6 lines>...
+        timeout,
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_base.py", line 216, in _retry_error_helper
+    raise final_exc from source_exc
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\retry\retry_unary.py", line 147, in retry_target
+    result = target()
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\api_core\grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\routes\multi_agent.py", line 21, in analyze_with_multi_agents
+    result = orchestrator.run(payload.text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\agents\orchestrator.py", line 25, in run
+    summary_payload = analyze_document(text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 108, in analyze_document
+    raise RuntimeError(f"Gemma analysis failed: {exc}") from exc
+RuntimeError: Gemma analysis failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.
+2026-07-11 09:11:20,409 | INFO | app.routes.uploads | Uploaded document NDA_Sample.pdf
+2026-07-11 09:11:20,521 | INFO | app.agents.orchestrator | Starting multi-agent analysis
+2026-07-11 09:11:21,781 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-11 09:11:59,589 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+2026-07-11 09:11:59,604 | INFO | app.services.gemma_service | Gemma analysis completed successfully
+2026-07-11 09:12:00,575 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-11 09:12:31,878 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+2026-07-11 09:12:31,881 | INFO | app.services.gemma_service | Gemma analysis completed successfully
+2026-07-11 09:12:32,853 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-11 09:13:11,211 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 200 OK"
+2026-07-11 09:13:11,213 | INFO | app.services.gemma_service | Gemma analysis completed successfully
+2026-07-11 09:13:12,169 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-11 09:13:12,951 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 500 Internal Server Error"
+2026-07-11 09:13:12,954 | ERROR | app.services.gemma_service | Gemma analysis failed: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 125, in analyze_document
+            response = model.models.generate_content(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model="gemma-4-31b-it",
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        contents=prompt,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 6549, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 4977, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1650, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1443, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1420, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 186, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+2026-07-11 09:13:13,127 | ERROR | app.routes.multi_agent | Multi-agent analysis failed: Gemma analysis failed: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 125, in analyze_document
+            response = model.models.generate_content(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model="gemma-4-31b-it",
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        contents=prompt,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 6549, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 4977, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1650, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1443, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1420, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 186, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\routes\multi_agent.py", line 21, in analyze_with_multi_agents
+    result = orchestrator.run(payload.text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\agents\orchestrator.py", line 28, in run
+    regulatory_payload = self.regulatory_agent.analyze(text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\agents\regulatory_agent.py", line 13, in analyze
+    return analyze_document(prompt)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 134, in analyze_document
+    raise RuntimeError(f"Gemma analysis failed: {exc}") from exc
+RuntimeError: Gemma analysis failed: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+2026-07-11 09:53:28,904 | INFO | app.routes.uploads | Uploaded document Employment_Agreement_Sample.pdf
+2026-07-11 09:53:28,988 | INFO | app.agents.orchestrator | Starting multi-agent analysis
+2026-07-11 09:53:30,213 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-11 09:53:31,120 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent "HTTP/1.1 500 Internal Server Error"
+2026-07-11 09:53:31,122 | ERROR | app.services.gemma_service | Gemma analysis failed: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 125, in analyze_document
+            response = model.models.generate_content(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model="gemma-4-31b-it",
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        contents=prompt,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 6549, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 4977, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1650, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1443, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1420, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 186, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+2026-07-11 09:53:31,141 | ERROR | app.routes.multi_agent | Multi-agent analysis failed: Gemma analysis failed: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 125, in analyze_document
+            response = model.models.generate_content(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model="gemma-4-31b-it",
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        contents=prompt,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 6549, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 4977, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1650, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1443, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1420, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 186, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\routes\multi_agent.py", line 21, in analyze_with_multi_agents
+    result = orchestrator.run(payload.text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\agents\orchestrator.py", line 27, in run
+    summary_payload = analyze_document(text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 134, in analyze_document
+    raise RuntimeError(f"Gemma analysis failed: {exc}") from exc
+RuntimeError: Gemma analysis failed: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+2026-07-11 09:59:33,133 | INFO | app.routes.uploads | Uploaded document Privacy_Policy_Sample.pdf
+2026-07-11 09:59:33,192 | INFO | app.agents.orchestrator | Starting multi-agent analysis
+2026-07-11 09:59:34,659 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-11 09:59:35,211 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 404 Not Found"
+2026-07-11 09:59:35,213 | ERROR | app.services.gemma_service | Gemma analysis failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 125, in analyze_document
+            response = model.models.generate_content(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model="gemini-2.5-flash",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        contents="Hello",
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 6549, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 4977, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1650, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1443, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1420, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+2026-07-11 09:59:35,232 | ERROR | app.routes.multi_agent | Multi-agent analysis failed: Gemma analysis failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 125, in analyze_document
+            response = model.models.generate_content(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model="gemini-2.5-flash",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        contents="Hello",
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 6549, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 4977, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1650, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1443, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1420, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\routes\multi_agent.py", line 21, in analyze_with_multi_agents
+    result = orchestrator.run(payload.text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\agents\orchestrator.py", line 27, in run
+    summary_payload = analyze_document(text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 134, in analyze_document
+    raise RuntimeError(f"Gemma analysis failed: {exc}") from exc
+RuntimeError: Gemma analysis failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+2026-07-11 10:02:17,477 | INFO | app.routes.uploads | Uploaded document Vendor_Agreement_Sample.pdf
+2026-07-11 10:02:17,529 | INFO | app.agents.orchestrator | Starting multi-agent analysis
+2026-07-11 10:02:18,935 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-11 10:02:19,467 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent "HTTP/1.1 404 Not Found"
+2026-07-11 10:02:19,469 | ERROR | app.services.gemma_service | Gemma analysis failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 125, in analyze_document
+            response = model.models.generate_content(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model="gemini-2.5-flash-lite",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        contents="Hello",
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 6549, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 4977, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1650, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1443, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1420, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+2026-07-11 10:02:19,489 | ERROR | app.routes.multi_agent | Multi-agent analysis failed: Gemma analysis failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 125, in analyze_document
+            response = model.models.generate_content(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model="gemini-2.5-flash-lite",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        contents="Hello",
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 6549, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config_to_call
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\models.py", line 4977, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1650, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1443, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\SANKALP NERKAR\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1420, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\.venv\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\routes\multi_agent.py", line 21, in analyze_with_multi_agents
+    result = orchestrator.run(payload.text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\agents\orchestrator.py", line 27, in run
+    summary_payload = analyze_document(text)
+  File "C:\Users\SANKALP NERKAR\OneDrive\Desktop\gemma hackathon\LexAgent-AI\backend\app\services\gemma_service.py", line 134, in analyze_document
+    raise RuntimeError(f"Gemma analysis failed: {exc}") from exc
+RuntimeError: Gemma analysis failed: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use a newer model for the latest features and improvements.', 'status': 'NOT_FOUND'}}
