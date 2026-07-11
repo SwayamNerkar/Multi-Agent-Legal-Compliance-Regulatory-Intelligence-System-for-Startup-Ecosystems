@@ -39,28 +39,58 @@ def _get_client():
     return genai.Client(api_key=api_key)
 
 
+import time
+from google.genai.errors import ClientError
+
 def generate_content_json(prompt: str) -> dict[str, Any]:
-    """Generates JSON content from the Gemini API using the given prompt."""
+    """Generates JSON content from the Gemini API using the given prompt with auto-retries and model fallback."""
     try:
         client = _get_client()
     except GemmaConfigurationError as exc:
         logger.error("Gemma configuration error: %s", exc)
         raise
 
-    try:
-        response = client.models.generate_content(
-            model="gemini-3.5-flash",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-            ),
-        )
-        output_text = response.text
-        logger.info("Gemma analysis completed successfully")
-        return parse_model_output(output_text)
-    except Exception as exc:
-        logger.exception("Gemma analysis failed: %s", exc)
-        raise RuntimeError(f"Gemma analysis failed: {exc}") from exc
+    # Active models to try (avoiding deprecated ones)
+    models_to_try = [
+        "gemini-3.5-flash",
+        "gemini-2.0-flash",
+        "gemini-3.1-flash-lite",
+        "gemini-2.0-flash-lite"
+    ]
+
+    for model_name in models_to_try:
+        max_retries = 3
+        for attempt in range(max_retries):
+            try:
+                logger.info("Attempting analysis with model: %s", model_name)
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                    ),
+                )
+                output_text = response.text
+                logger.info("Gemma analysis completed successfully with %s", model_name)
+                return parse_model_output(output_text)
+            except ClientError as exc:
+                exc_str = str(exc)
+                logger.warning("ClientError on model %s: %s", model_name, exc_str)
+                # If it's a rate limit or resource exhaustion, we retry
+                if ("429" in exc_str or "RESOURCE_EXHAUSTED" in exc_str) and attempt < max_retries - 1:
+                    wait_time = 2 + attempt * 2
+                    logger.warning("Gemini Rate limit (429) hit for %s. Retrying in %d seconds...", model_name, wait_time)
+                    time.sleep(wait_time)
+                    continue
+                else:
+                    # If it's a 404, 403 or we ran out of retries, fall back to the next model
+                    logger.warning("Model %s failed. Falling back to the next model...", model_name)
+                    break
+            except Exception as exc:
+                logger.warning("Unexpected error on model %s: %s. Falling back...", model_name, exc)
+                break
+
+    raise RuntimeError("Gemma analysis failed: All fallback models failed to respond.")
 
 
 def analyze_document(text: str) -> dict[str, Any]:

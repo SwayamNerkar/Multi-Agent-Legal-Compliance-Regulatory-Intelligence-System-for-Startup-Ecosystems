@@ -1,12 +1,312 @@
 [
   {
+    "id": "893e0042-e386-4faa-969e-4ab5c822825e",
+    "filename": "NDA_Sample.pdf",
+    "stored_filename": "ba3760feb7ed48418db619bec443c5de.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1861,
+    "saved_path": "uploads\\ba3760feb7ed48418db619bec443c5de.pdf",
+    "uploaded_at": "2026-07-11 06:04:13.918240",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "be8a9148-5fe4-43a8-b533-fd2d0af0ea70",
+    "filename": "Employment_Agreement_Sample.pdf",
+    "stored_filename": "29e51da41498411ab73b62d12fcc5021.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1821,
+    "saved_path": "uploads\\29e51da41498411ab73b62d12fcc5021.pdf",
+    "uploaded_at": "2026-07-11 05:59:12.553798",
+    "processing_result": {
+      "extracted_text": "EMPLOYMENT AGREEMENT\nEmployee: Jane Smith\nPosition: Software Engineer\nSalary: INR 8,00,000 per annum\nNotice Period: 60 days\nWorking Hours: 9 AM to 6 PM\nConfidentiality clause included.\nTermination by either party with notice.",
+      "page_count": 1,
+      "detected_language": null,
+      "processing_time": "66.32ms",
+      "status": "success"
+    },
+    "analysis_result": {
+      "summary": "This is an employment agreement for Jane Smith in the position of Software Engineer, stipulating an annual salary of INR 8,00,000, a 60-day notice period, and defined working hours.",
+      "document_type": "Employment Agreement",
+      "legal_analysis": {},
+      "risk_analysis": {
+        "risks": [
+          "Lack of an explicit Intellectual Property (IP) assignment clause, which is critical for a Software Engineer role to ensure the company owns the code created.",
+          "No governing law or jurisdiction specified for resolving potential disputes.",
+          "Absence of 'for cause' termination provisions, meaning immediate termination for gross misconduct is not clearly outlined.",
+          "Lack of non-compete or non-solicitation clauses to protect employer interests post-employment."
+        ],
+        "severity": "Medium",
+        "explanation": "The agreement covers basic terms but lacks essential protective clauses for a technical role, most notably IP assignment, which poses a medium risk to the employer's proprietary assets."
+      },
+      "regulatory_analysis": {
+        "regulations": [
+          "Employment Law",
+          "Contract Law"
+        ],
+        "obligations": [
+          "Maintain confidentiality",
+          "Provide 60 days notice for termination",
+          "Adhere to working hours from 9 AM to 6 PM"
+        ],
+        "frameworks": [
+          "Employment Agreement"
+        ]
+      },
+      "recommendations": {
+        "recommendations": [
+          "Clarify scope of confidentiality clause",
+          "Define criteria for termination for cause vs without cause",
+          "Specify leave policy and benefits",
+          "Confirm intellectual property ownership terms"
+        ],
+        "priority": "Medium",
+        "checklist": [
+          "Review confidentiality scope",
+          "Confirm salary payment schedule",
+          "Verify notice period requirements",
+          "Identify dispute resolution mechanism"
+        ]
+      },
+      "overall_score": 80
+    }
+  },
+  {
+    "id": "b9a519ee-77b4-4842-acad-954e719dba1d",
+    "filename": "Vendor_Agreement_Sample.pdf",
+    "stored_filename": "7e1037b1122a487a8acc21e9eeb5c365.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1743,
+    "saved_path": "uploads\\7e1037b1122a487a8acc21e9eeb5c365.pdf",
+    "uploaded_at": "2026-07-11 05:52:32.668049",
+    "processing_result": {
+      "extracted_text": "VENDOR AGREEMENT\nVendor shall deliver software services.\nPayment Terms: Net 30 days.\nLate delivery may incur penalties.\nDisputes resolved through arbitration in India.",
+      "page_count": 1,
+      "detected_language": null,
+      "processing_time": "69.99ms",
+      "status": "success"
+    },
+    "analysis_result": {
+      "summary": "No summary available",
+      "document_type": "Unknown",
+      "legal_analysis": {},
+      "risk_analysis": {
+        "risks": [
+          "Vague penalty terms for late delivery without defined caps or specific triggers.",
+          "Mandatory arbitration in India, which may present geographical, financial, and jurisdictional hurdles depending on the vendor's location.",
+          "Absence of critical standard clauses such as limitation of liability, intellectual property ownership, and detailed service level agreements (SLAs)."
+        ],
+        "severity": "Medium",
+        "explanation": "The document exposes the vendor to moderate risk due to ambiguous late-delivery penalties and a potentially inconvenient dispute resolution venue (India). The lack of liability caps and IP terms further elevates the overall risk profile."
+      },
+      "regulatory_analysis": {
+        "regulations": [
+          "Arbitration and Conciliation Act, 1996 (India)"
+        ],
+        "obligations": [
+          "Deliver software services",
+          "Complete payment within 30 days",
+          "Accept liability for late delivery penalties",
+          "Resolve disputes through arbitration in India"
+        ],
+        "frameworks": [
+          "Vendor Service Agreement"
+        ]
+      },
+      "recommendations": {
+        "recommendations": [
+          "Clarify and define the specific penalties associated with late delivery to avoid future disputes.",
+          "Draft a detailed Statement of Work (SOW) to specify the exact software services and deliverables.",
+          "Verify if arbitration in India is a convenient and legally viable jurisdiction for both parties."
+        ],
+        "priority": "Medium",
+        "checklist": [
+          "Define late delivery penalty caps and conditions",
+          "Attach detailed software service milestones",
+          "Confirm acceptance of Net 30 payment terms",
+          "Review legal feasibility of the India arbitration clause"
+        ]
+      },
+      "overall_score": 80
+    }
+  },
+  {
+    "id": "fa9d6047-051a-40cd-8b7c-656ace879856",
+    "filename": "Non-Disclosure-Agreement-Template.pdf",
+    "stored_filename": "bd7a11bf083e4bad95caf53d5ba03dbd.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 636353,
+    "saved_path": "uploads\\bd7a11bf083e4bad95caf53d5ba03dbd.pdf",
+    "uploaded_at": "2026-07-11 05:51:11.944007",
+    "processing_result": {
+      "extracted_text": "Page 1 of 3 \nNON-DISCLOSURE AGREEMENT \n1. This Non-Disclosure Agreement is created on this ___ day of _______ , _____ by and\nbetween _______________________ , hereinafter known as \u201cParty A\u201d, located at\n_______________________ , and _______________________ , hereinafter known as\n\u201cParty B\u201d, located at _______________________ . Party A and Party B are hereby known\nas the \u201cParties\u201d. During these discussions, either party may share certain proprietary\ninformation. Therefore, in consideration of the promises and covenants contained in this\nAgreement, the receipt and sufficiency of which is hereby acknowledged, the parties hereto\nagree to the following:\n2. Type of Agreement. Both parties Initial and Check just ONE (1) of the options below.\n    - Unilateral \u2013 This Agreement shall be Unilateral; Party A shall have complete \nownership of all proprietary information, prohibiting Party B from disclosing said \nproprietary information to be released by Party A. \n    - Mutual \u2013 This Agreement shall be Mutual; Both Party A and Party B shall be \nprohibited from sharing learned confidential and proprietary information that is communal \nbetween both parties. \n3. Definition of Confidentiality. In this Agreement, \"Confidential Information\" refers to any\ninformation which has commercial value and is either (i) technical information, including\npatent, copyright, trade secret, and other proprietary information, techniques, sketches,\ndrawings, models, inventions, know-how, processes, apparatus, equipment, algorithms,\nsoftware programs, software source documents, and formulae related to the current, future\nand proposed products and services of Company, or (ii) non-technical information relating\nto Company's products, including without limitation pricing, margins, merchandising plans\nand strategies, finances, financial and accounting data and information, suppliers,\ncustomers, customer lists, purchasing data, sales and marketing plans, future business\nplans and any other information which is proprietary and confidential to Company.\n4. Exclusions. The Parties obligations under this Agreement do not extend to information that\nis: (i) publicly known at the time of disclosure or subsequently becomes publicly known\nthrough no fault of Party B; (ii) discovered or created by Party B before disclosure by Party\nA, and vice versa; (iii) learned by Party B through legitimate means other than from Party A\nor Party A\u2019s representatives; or (iv) is disclosed by the Party with the other Party's prior\nwritten approval.\n\nPage 2 of 3 \n \n \n5. Obligations. The Parties shall hold and maintain the Confidential Information in strictest \nconfidence for the sole and exclusive benefit of the party disclosing the information. The \nParties shall carefully restrict access to Confidential Information to employees, contractors, \nand third parties as is reasonably required and shall require those persons to sign \nnondisclosure restrictions at least as protective as those in this Agreement. The Parties \nshall not, without prior written approval of the Party disclosing confidential information, use \nfor the Party's own benefit, publish, copy, or otherwise disclose to others, or permit the use \nby others for their benefit or to the detriment of the Party disclosing any Confidential \nInformation. The Parties shall return any and all records, notes, and other written, printed, or \ntangible materials in its possession pertaining to Confidential Information immediately if \neither Party requests it in writing. \n \n6. Term. The provisions of this Agreement shall survive termination of this Agreement and the \nParties duties to hold Confidential Information in confidence shall remain in effect until the \nConfidential Information no longer qualifies as a trade secret or until the Parties sends a \nwritten notice releasing the other Party from this Agreement, whichever occurs first. \n \n7. Severability. If a court finds any provision of this Agreement invalid or unenforceable, the \nremainder of this Agreement shall be interpreted so as best to affect the intent of the \nparties. \n \n8. Integration. This Agreement expresses the complete understanding of the parties with \nrespect to the subject matter and supersedes all prior proposals, agreements, \nrepresentations, and understandings. This Agreement may not be amended except in \nwriting signed by both parties. \n \n9. Waiver. The failure to exercise any right provided in this Agreement shall not be a waiver of \nprior or subsequent rights. \n \n10. Governing Law. This Agreement shall be governed under the laws in the State of \n_____________ .\n\nPage 3 of 3 \n \nPARTY A \nSignature: ________________________ \nPrinted Name: _____________________ \nTitle: ____________________________ \nDate: ______________ \nPARTY B \nSignature: _________________________ \nPrinted Name: ______________________ \nTitle: _____________________________ \nDate: ______________",
+      "page_count": 3,
+      "detected_language": null,
+      "processing_time": "268.36ms",
+      "status": "success"
+    },
+    "analysis_result": {
+      "summary": "No summary available",
+      "document_type": "Unknown",
+      "legal_analysis": {},
+      "risk_analysis": {
+        "risks": [
+          "The term 'Company' is used in Section 3 (Definition of Confidentiality) but is never defined, as the contracting entities are defined only as 'Party A' and 'Party B'. This creates significant ambiguity regarding whose information is actually protected.",
+          "The governing law jurisdiction in Section 10 is left blank ('State of _____________'), which could lead to jurisdictional disputes in the event of a breach.",
+          "The confidentiality obligation term in Section 6 is indefinite (surviving until information no longer qualifies as a trade secret). Courts in many jurisdictions refuse to enforce indefinite non-disclosure obligations for ordinary commercial confidential information that does not legally constitute a trade secret.",
+          "Section 2 requires a manual check and initialing to select between 'Unilateral' and 'Mutual' terms. If executed without clearly checking one, the entire scope of the agreement is rendered ambiguous."
+        ],
+        "severity": "Medium",
+        "explanation": "While the document is a standard NDA template, it contains critical drafting errors and incomplete fields. The reference to an undefined 'Company' in the definition of Confidential Information is a major risk that could invalidate the protection of 'Party A' or 'Party B's' data. Additionally, missing governing law and indefinite durations for non-trade secrets present moderate enforceability challenges."
+      },
+      "regulatory_analysis": {
+        "regulations": [
+          "State Contract Law",
+          "Uniform Trade Secrets Act (UTSA)",
+          "Defend Trade Secrets Act (DTSA)"
+        ],
+        "obligations": [
+          "Hold and maintain the Confidential Information in strictest confidence for the sole and exclusive benefit of the disclosing party.",
+          "Restrict access to Confidential Information to authorized employees, contractors, and third parties who have signed equivalent nondisclosure agreements.",
+          "Do not use, publish, copy, or disclose Confidential Information without prior written approval.",
+          "Return all records, notes, and tangible materials containing Confidential Information immediately upon written request."
+        ],
+        "frameworks": [
+          "Proprietary Information and Inventions Agreement (PIIA) Framework",
+          "Information Security and Trade Secret Protection Framework"
+        ]
+      },
+      "recommendations": {
+        "recommendations": [
+          "Fill in all blank fields on Page 1, including the date, names, and addresses of Party A and Party B.",
+          "Select and initial exactly one option in Section 2 (Unilateral or Mutual) to define the nature of the information exchange.",
+          "Insert the governing state jurisdiction in Section 10 to ensure the legal framework is established.",
+          "Consider adding a specific term length (e.g., 2 to 5 years) for the confidentiality obligations in Section 6, as 'until it no longer qualifies as a trade secret' can be overly broad and difficult to enforce.",
+          "Ensure both parties complete the signature blocks on Page 3 with authorized signatures, names, titles, and dates."
+        ],
+        "priority": "High",
+        "checklist": [
+          "Insert contract execution date",
+          "Insert Party A official name and address",
+          "Insert Party B official name and address",
+          "Check and initial either Unilateral or Mutual agreement type",
+          "Define Governing Law state",
+          "Review and approve Term duration",
+          "Obtain signatures, names, titles, and dates from both parties"
+        ]
+      },
+      "overall_score": 80
+    }
+  },
+  {
+    "id": "a6b9ddce-15b2-4e0f-bf5f-969d372b03bf",
+    "filename": "Employment_Agreement_Sample.pdf",
+    "stored_filename": "b326d4cdb75b455888c25aacb283c369.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1821,
+    "saved_path": "uploads\\b326d4cdb75b455888c25aacb283c369.pdf",
+    "uploaded_at": "2026-07-11 05:43:51.504807",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "ac5230d8-5160-4429-a464-f939b994f937",
+    "filename": "Terms_and_Conditions_Sample.pdf",
+    "stored_filename": "0f0d4541aee9476abdebc5818599a23e.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1739,
+    "saved_path": "uploads\\0f0d4541aee9476abdebc5818599a23e.pdf",
+    "uploaded_at": "2026-07-11 05:35:29.712051",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "dd9a7465-40ba-4ebf-ba5f-fc57add82a45",
+    "filename": "Employment_Agreement_Sample.pdf",
+    "stored_filename": "fdc6210b062b4f63b2b3cf6280e2f1f3.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1821,
+    "saved_path": "uploads\\fdc6210b062b4f63b2b3cf6280e2f1f3.pdf",
+    "uploaded_at": "2026-07-11 05:30:12.600292",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "32ebd396-043e-43d2-9ade-00801742c861",
+    "filename": "Employment_Agreement_Sample.pdf",
+    "stored_filename": "bdd701400a71486eb1e4d4bdc7dd110d.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1821,
+    "saved_path": "uploads\\bdd701400a71486eb1e4d4bdc7dd110d.pdf",
+    "uploaded_at": "2026-07-11 05:29:09.577628",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "a95c008b-cd00-49c5-ad02-84f53ba647c5",
+    "filename": "Non-Disclosure-Agreement-Template.pdf",
+    "stored_filename": "66f06807a60f46d89f0e552de5a6b9f0.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 636353,
+    "saved_path": "uploads\\66f06807a60f46d89f0e552de5a6b9f0.pdf",
+    "uploaded_at": "2026-07-11 05:25:24.632477",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "b80c0ec3-7d46-4a9d-b984-4630b4cc6cd3",
+    "filename": "NDA_Sample.pdf",
+    "stored_filename": "b7e626581cd142639ea020009712d51c.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1861,
+    "saved_path": "uploads\\b7e626581cd142639ea020009712d51c.pdf",
+    "uploaded_at": "2026-07-11 05:22:47.538318",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "f4a82251-36aa-48b1-a1fa-5bd599d03e1f",
+    "filename": "Employment_Agreement_Sample.pdf",
+    "stored_filename": "e11167a4c50847bfa83283b8e74456fd.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1821,
+    "saved_path": "uploads\\e11167a4c50847bfa83283b8e74456fd.pdf",
+    "uploaded_at": "2026-07-11 05:18:35.278169",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "b504d03d-9559-46e6-a17e-6cfa8bf1b51c",
+    "filename": "Non-Disclosure-Agreement-Template.pdf",
+    "stored_filename": "2e409bd6823a4a7ba3048d1bd47c4d82.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 636353,
+    "saved_path": "uploads\\2e409bd6823a4a7ba3048d1bd47c4d82.pdf",
+    "uploaded_at": "2026-07-11 05:10:03.971368",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
+    "id": "ef13f5f2-ad42-410e-a674-91f5f6ecad9d",
+    "filename": "Privacy_Policy_Sample.pdf",
+    "stored_filename": "ede73e5d8af8480292dbbba1c3346f84.pdf",
+    "content_type": "application/pdf",
+    "size_bytes": 1782,
+    "saved_path": "uploads\\ede73e5d8af8480292dbbba1c3346f84.pdf",
+    "uploaded_at": "2026-07-11 05:05:07.302853",
+    "processing_result": null,
+    "analysis_result": null
+  },
+  {
     "id": "11c27235-1cdb-4e94-afd6-599bd84a6ad4",
     "filename": "Privacy_Policy_Sample.pdf",
     "stored_filename": "75c38fba65f143fa81b47fe1ed22cf3d.pdf",
     "content_type": "application/pdf",
     "size_bytes": 1782,
     "saved_path": "uploads\\75c38fba65f143fa81b47fe1ed22cf3d.pdf",
-    "uploaded_at": "2026-07-11 05:01:30.488638"
+    "uploaded_at": "2026-07-11 05:01:30.488638",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "fdb5a4ea-92ac-408f-98f9-3147e0258a6f",
@@ -15,7 +315,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1743,
     "saved_path": "uploads\\e2d824e159f84e71ba4cac7ff805032d.pdf",
-    "uploaded_at": "2026-07-11 04:32:17.474670"
+    "uploaded_at": "2026-07-11 04:32:17.474670",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "e6e598cc-8e7d-42cb-be20-97b4e7294cbf",
@@ -24,7 +326,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1782,
     "saved_path": "uploads\\ab42ac916e8e477c87c549afaf4734be.pdf",
-    "uploaded_at": "2026-07-11 04:29:33.129231"
+    "uploaded_at": "2026-07-11 04:29:33.129231",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "55751f44-ac58-4397-8a2a-3d162666fc7c",
@@ -33,7 +337,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1821,
     "saved_path": "uploads\\3d9183cb991e4161b8c7e8280008cb0a.pdf",
-    "uploaded_at": "2026-07-11 04:23:28.900747"
+    "uploaded_at": "2026-07-11 04:23:28.900747",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "b3ff116b-1bd2-46ad-a804-22a84ec01520",
@@ -42,7 +348,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1861,
     "saved_path": "uploads\\7a5e56a9fbbf4970bc478f49c5a5b01e.pdf",
-    "uploaded_at": "2026-07-11 03:41:20.387492"
+    "uploaded_at": "2026-07-11 03:41:20.387492",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "db7e675d-2442-48f3-995c-2411cc1bf519",
@@ -51,7 +359,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1739,
     "saved_path": "uploads\\a45b002e80974c93b9b6dc0ff60d0585.pdf",
-    "uploaded_at": "2026-07-11 03:17:43.235683"
+    "uploaded_at": "2026-07-11 03:17:43.235683",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "06957e29-7eb6-4668-b0af-ff4934c1ed83",
@@ -60,7 +370,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1821,
     "saved_path": "uploads\\fb907c3ed0a2490882fdc11d19e00880.pdf",
-    "uploaded_at": "2026-07-11 02:36:09.470196"
+    "uploaded_at": "2026-07-11 02:36:09.470196",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "0aaf0c1b-4436-46f9-8574-be8d709906b5",
@@ -69,7 +381,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1861,
     "saved_path": "uploads\\f2827479f36c4c51bcfbeaa653e0800f.pdf",
-    "uploaded_at": "2026-07-10 20:35:49.731514"
+    "uploaded_at": "2026-07-10 20:35:49.731514",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "eb56c733-fefa-48e4-b4f5-2a3b5e7adf3b",
@@ -78,7 +392,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1743,
     "saved_path": "uploads\\7becf14aa0d44eed98bd7846f13b9279.pdf",
-    "uploaded_at": "2026-07-10 20:26:04.219372"
+    "uploaded_at": "2026-07-10 20:26:04.219372",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "7feeaa13-8072-42cd-8514-cb8ced0729a7",
@@ -87,7 +403,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1821,
     "saved_path": "uploads\\0182165cb202437988e41f191f64d82d.pdf",
-    "uploaded_at": "2026-07-10 20:04:48.733732"
+    "uploaded_at": "2026-07-10 20:04:48.733732",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "40a8e869-7783-48f5-8696-06173f25770a",
@@ -96,7 +414,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1739,
     "saved_path": "uploads\\1f4d1d01534442f5ada54f5d030a160f.pdf",
-    "uploaded_at": "2026-07-10 19:48:37.300253"
+    "uploaded_at": "2026-07-10 19:48:37.300253",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "3798be6e-2d09-4605-8c7a-48fe46894c32",
@@ -105,7 +425,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1739,
     "saved_path": "uploads\\04a1b9a3ab0b473e9919e9c07c72cfda.pdf",
-    "uploaded_at": "2026-07-10 19:41:51.115378"
+    "uploaded_at": "2026-07-10 19:41:51.115378",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "c7225570-94ca-4661-9bfd-4594473438c1",
@@ -114,7 +436,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1861,
     "saved_path": "uploads\\3d5c99b877de49958a16e034d3309e73.pdf",
-    "uploaded_at": "2026-07-10 19:29:58.391329"
+    "uploaded_at": "2026-07-10 19:29:58.391329",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "58edef12-3c7c-4749-8ebb-0aea0ba8b473",
@@ -123,7 +447,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1821,
     "saved_path": "uploads\\acafe42f71c74eea866a61969b34eb27.pdf",
-    "uploaded_at": "2026-07-10 19:29:58.387241"
+    "uploaded_at": "2026-07-10 19:29:58.387241",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "93a7b023-10c0-4f2c-8bc5-7baada33a154",
@@ -132,7 +458,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1782,
     "saved_path": "uploads\\3bd3389641044021b60b3008b20e87b7.pdf",
-    "uploaded_at": "2026-07-10 19:29:58.381615"
+    "uploaded_at": "2026-07-10 19:29:58.381615",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "149db369-ad9d-4b30-9f1b-b8fcccd5181c",
@@ -141,7 +469,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1743,
     "saved_path": "uploads\\af3925ee71ac44edad61dc35f27ad78f.pdf",
-    "uploaded_at": "2026-07-10 19:29:58.377433"
+    "uploaded_at": "2026-07-10 19:29:58.377433",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "e3b2cb68-a463-4eb7-a29b-6ba41ffa7419",
@@ -150,7 +480,9 @@
     "content_type": "application/pdf",
     "size_bytes": 1739,
     "saved_path": "uploads\\28e0fae68d8349fa883291aeb0adc8b1.pdf",
-    "uploaded_at": "2026-07-10 19:29:58.374008"
+    "uploaded_at": "2026-07-10 19:29:58.374008",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "2947a214-738f-4762-9910-02b508ed973f",
@@ -159,7 +491,9 @@
     "content_type": "application/pdf",
     "size_bytes": 636353,
     "saved_path": "uploads\\4347fca81276495387a9c0421c3059aa.pdf",
-    "uploaded_at": "2026-07-10 19:28:48.006248"
+    "uploaded_at": "2026-07-10 19:28:48.006248",
+    "processing_result": null,
+    "analysis_result": null
   },
   {
     "id": "bc2b6390-fa54-46f2-96fb-05cb6f1a2707",
@@ -168,6 +502,8 @@
     "content_type": "application/pdf",
     "size_bytes": 636353,
     "saved_path": "uploads\\8b7d60e8dfbb40c29f5d4bb64dead0c2.pdf",
-    "uploaded_at": "2026-07-10 19:27:22.296174"
+    "uploaded_at": "2026-07-10 19:27:22.296174",
+    "processing_result": null,
+    "analysis_result": null
   }
 ]

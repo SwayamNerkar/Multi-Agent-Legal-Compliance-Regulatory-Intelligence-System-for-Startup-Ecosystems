@@ -51,6 +51,35 @@ async def upload_documents(files: List[UploadFile] = File(...)) -> UploadRespons
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+from pydantic import BaseModel
+
+class UpdateDocumentPayload(BaseModel):
+    processing_result: dict | None = None
+    analysis_result: dict | None = None
+
+
+@router.put("/documents/{filename}", response_model=UploadResponse)
+async def update_document_route(filename: str, payload: UpdateDocumentPayload) -> UploadResponse:
+    doc = document_store.update_document(
+        filename=filename,
+        processing_result=payload.processing_result,
+        analysis_result=payload.analysis_result
+    )
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return UploadResponse(
+        message="Document updated successfully",
+        filename=doc.filename,
+        stored_filename=doc.stored_filename,
+        content_type=doc.content_type,
+        size_bytes=doc.size_bytes,
+        saved_path=doc.saved_path,
+        uploaded_at=doc.uploaded_at.isoformat(),
+        processing_result=doc.processing_result,
+        analysis_result=doc.analysis_result,
+    )
+
+
 @router.get("/documents", response_model=UploadListResponse)
 async def list_documents() -> UploadListResponse:
     documents = []
@@ -64,6 +93,8 @@ async def list_documents() -> UploadListResponse:
                 size_bytes=item.size_bytes,
                 saved_path=item.saved_path,
                 uploaded_at=item.uploaded_at.isoformat(),
+                processing_result=item.processing_result,
+                analysis_result=item.analysis_result,
             )
         )
     return UploadListResponse(documents=documents)

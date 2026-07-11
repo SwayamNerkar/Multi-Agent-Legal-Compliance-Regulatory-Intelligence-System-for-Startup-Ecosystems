@@ -23,10 +23,40 @@ export function ChatPanel() {
   ])
   const [draft, setDraft] = useState('')
 
-  const handleSend = () => {
-    if (!draft.trim()) return
-    setMessages((prev) => [...prev, { id: Date.now(), role: 'user', text: draft }])
+  const handleSend = async () => {
+    const userQuery = draft.trim()
+    if (!userQuery) return
+
+    const userMessageId = Date.now()
+    const assistantMessageId = userMessageId + 1
+
+    setMessages((prev) => [
+      ...prev,
+      { id: userMessageId, role: 'user', text: userQuery },
+      { id: assistantMessageId, role: 'assistant', text: 'Thinking...' },
+    ])
     setDraft('')
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/api/v1/assistant/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: userQuery }),
+      })
+      if (!response.ok) {
+        throw new Error('Copilot response error')
+      }
+      const data = await response.json()
+      setMessages((prev) =>
+        prev.map((msg) => (msg.id === assistantMessageId ? { ...msg, text: data.response } : msg))
+      )
+    } catch (error) {
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === assistantMessageId ? { ...msg, text: 'Sorry, I encountered an error connecting to my server.' } : msg
+        )
+      )
+    }
   }
 
   return (

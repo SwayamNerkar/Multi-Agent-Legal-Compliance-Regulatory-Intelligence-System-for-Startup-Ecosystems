@@ -37,6 +37,18 @@ class DocumentStore:
         with self._lock:
             return list(self._documents)
 
+    def update_document(self, filename: str, processing_result: dict | None, analysis_result: dict | None) -> DocumentMetadata | None:
+        with self._lock:
+            for doc in self._documents:
+                if doc.filename == filename:
+                    if processing_result is not None:
+                        doc.processing_result = processing_result
+                    if analysis_result is not None:
+                        doc.analysis_result = analysis_result
+                    self._save()
+                    return doc
+            return None
+
 
 def build_document_metadata(filename: str, stored_filename: str, content_type: str, size_bytes: int, saved_path: str) -> DocumentMetadata:
     return DocumentMetadata(

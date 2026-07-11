@@ -23,6 +23,8 @@ class UploadResponse(BaseModel):
     size_bytes: int
     saved_path: str
     uploaded_at: datetime | None = None
+    processing_result: dict | None = None
+    analysis_result: dict | None = None
 
 
 class UploadListResponse(BaseModel):
